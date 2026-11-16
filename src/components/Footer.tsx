@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import CloudImage from "@/components/CloudImage";
 import Link from "next/link";
 import { siteContent } from "@/data/siteContent";
 
@@ -37,11 +37,12 @@ export default function Footer({ onOpenEnquiry }: FooterProps) {
             >
               <div className="inline-flex items-center justify-center bg-[#0D5A46] rounded-xl px-3 py-2 border border-[#C39663]/35">
                 <span className="relative inline-flex overflow-hidden">
-                  <Image
+                  <CloudImage
                     src={siteContent.branding.logoLight}
                     alt="VANAE"
                     width={492}
                     height={430}
+                    sizes="140px"
                     className="h-[3.25rem] w-auto origin-center scale-[1.45] object-contain"
                   />
                 </span>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import CloudImage from "@/components/CloudImage";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { siteContent } from "@/data/siteContent";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
@@ -163,14 +163,13 @@ export default function GallerySection({ onOpenLightbox }: GallerySectionProps) 
                     className="group relative block w-full aspect-[4/3] overflow-hidden rounded-none bg-sage/35 border border-ivory-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
                     aria-label={`Open gallery image: ${item.title}`}
                   >
-                    <Image
+                    <CloudImage
                       src={item.src}
                       alt={item.title}
                       fill
                       sizes="(max-width: 640px) 85vw, (max-width: 768px) 50vw, 33vw"
                       className="object-contain p-1 transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none"
-                      loading={index < 3 ? "eager" : "lazy"}
-                      priority={index === 0}
+                      loading="lazy"
                     />
                   </button>
                   <p className="mt-3 font-sans text-xs tracking-[0.16em] uppercase text-stone truncate">

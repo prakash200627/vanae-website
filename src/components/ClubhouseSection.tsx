@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import Image from "next/image";
+import CloudImage from "@/components/CloudImage";
 import { siteContent } from "@/data/siteContent";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
 import { revealAmenityItems } from "@/lib/motion";
@@ -204,7 +204,7 @@ export default function ClubhouseSection({
                       data-reveal="image"
                       className="relative aspect-[4/5] overflow-hidden rounded-none bg-forest-deep/80 border border-white/10"
                     >
-                      <Image
+                      <CloudImage
                         src={active.image}
                         alt={active.imageAlt || active.name}
                         fill

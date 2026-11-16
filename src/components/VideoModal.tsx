@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { Play, X } from "lucide-react";
+import CloudVideo from "@/components/CloudVideo";
 
 interface VideoModalProps {
   isOpen: boolean;
@@ -122,7 +123,7 @@ export default function VideoModal({
 
         {isLocalOrMp4 ? (
           <>
-            <video
+            <CloudVideo
               ref={videoRef}
               key={videoUrl}
               src={videoUrl}

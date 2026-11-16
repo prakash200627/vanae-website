@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import CloudImage from "@/components/CloudImage";
 import { gsap } from "gsap";
 
 export default function OpeningLogoAnimation() {
@@ -175,11 +175,12 @@ export default function OpeningLogoAnimation() {
             className="relative mb-4"
             style={{ opacity: 0, transform: "translateY(15px) scale(0.94)" }}
           >
-            <Image
+            <CloudImage
               src="/assets/icons/vanae-logo.jpg"
               alt="VANAE Residences"
               width={492}
               height={430}
+              sizes="(max-width: 640px) 86vw, 360px"
               priority
               className="h-auto max-h-[46svh] w-[min(86vw,15rem)] object-contain pointer-events-none drop-shadow-[0_10px_25px_rgba(0,0,0,0.25)] sm:w-[18.75rem] md:w-[22.5rem]"
             />

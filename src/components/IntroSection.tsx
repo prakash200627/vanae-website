@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
+import CloudImage from "@/components/CloudImage";
 import { siteContent } from "@/data/siteContent";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
 
@@ -82,7 +82,7 @@ export default function IntroSection() {
             <figure data-reveal="image" className="relative w-full">
               {showPortrait ? (
                 <div className="relative aspect-[16/11] sm:aspect-[3/2] overflow-hidden rounded-none bg-sage/30">
-                  <Image
+                  <CloudImage
                     src={overview.portraitImage}
                     alt={overview.portraitAlt}
                     fill

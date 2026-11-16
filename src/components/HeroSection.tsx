@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import CloudImage from "@/components/CloudImage";
+import CloudVideo from "@/components/CloudVideo";
 import { Volume2, VolumeX } from "lucide-react";
 import { siteContent } from "@/data/siteContent";
 import { gsap } from "gsap";
@@ -265,7 +266,7 @@ export default function HeroSection() {
         data-hero-media
         className="absolute inset-0 w-full h-full will-change-transform"
       >
-        <Image
+        <CloudImage
           src={imageSrc}
           alt=""
           fill
@@ -277,13 +278,12 @@ export default function HeroSection() {
         />
 
         {canAttemptVideo ? (
-          <video
+          <CloudVideo
             ref={videoRef}
             className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 motion-reduce:transition-none ${
               useVideo ? "opacity-100" : "opacity-0"
             }`}
             src={videoSrc}
-            poster={imageSrc}
             autoPlay
             loop
             playsInline

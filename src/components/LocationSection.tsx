@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { ExternalLink } from "lucide-react";
-import Image from "next/image";
+import CloudImage from "@/components/CloudImage";
 import { siteContent } from "@/data/siteContent";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
 
@@ -64,7 +64,7 @@ export default function LocationSection() {
             data-reveal="image"
             className="relative aspect-[4/3] overflow-hidden border border-ivory-border bg-forest shadow-[0_24px_54px_rgba(10,26,21,0.16)] sm:aspect-[3/2] lg:col-span-7"
           >
-            <Image
+            <CloudImage
               src={location.mapImage}
               alt={location.mapImageAlt}
               fill

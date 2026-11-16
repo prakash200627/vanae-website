@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
+import CloudImage from "@/components/CloudImage";
 import { Play } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -97,7 +97,7 @@ export default function ArchitectureNatureStory({
                         data-reveal="image"
                         className="relative aspect-[4/5] overflow-hidden rounded-none bg-forest/30"
                       >
-                        <Image
+                        <CloudImage
                           data-story-parallax
                           src={chapter.image}
                           alt={chapter.imageAlt}

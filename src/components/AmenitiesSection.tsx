@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import Image from "next/image";
+import CloudImage from "@/components/CloudImage";
 import { siteContent } from "@/data/siteContent";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
 import { revealAmenityItems } from "@/lib/motion";
@@ -19,7 +19,11 @@ export default function AmenitiesSection({ onOpenAmenities }: AmenitiesSectionPr
   useSectionReveal(sectionRef);
   const amenities = siteContent.outdoorAmenities;
   const categories = amenities.categories;
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(() => {
+    // Find the index of the "Indoor lounge" category (expected first item)
+    const idx = categories.findIndex((cat) => /Indoor lounge/i.test(cat.name));
+    return idx >= 0 ? idx : 0;
+  });
   const listId = useId();
   const panelId = `${listId}-panel`;
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -200,7 +204,7 @@ export default function AmenitiesSection({ onOpenAmenities }: AmenitiesSectionPr
                       data-reveal="image"
                       className="relative aspect-[4/5] overflow-hidden rounded-none bg-sage/40 border border-ivory-border"
                     >
-                      <Image
+                      <CloudImage
                         src={active.image}
                         alt={active.imageAlt || active.name}
                         fill

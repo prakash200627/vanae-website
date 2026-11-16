@@ -3,21 +3,22 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "check-cloudinary": "node scripts/check-cloudinary.js",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
-    "clsx": "^2.1.1",
+    "cloudinary": "^2.11.0",
+    "dotenv": "^16.6.1",
     "gsap": "^3.12.5",
     "lenis": "^1.1.18",
     "lucide-react": "^0.453.0",
     "mongoose": "^9.11.3",
     "next": "14.2.15",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "tailwind-merge": "^2.5.4"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@types/node": "^20.17.0",

@@ -28,12 +28,12 @@ const bodyFont = Hanken_Grotesk({
 
 /**
  * Metadata uses brochure-verified project facts.
- * Canonical host remains provisional until the production domain is confirmed.
+ * Canonical host is https://the-vanae.com.
  */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: "VANAE",
+    default: "VANAE | Luxury 3 & 4 BHK Residences in Kollur, Hyderabad",
     template: "%s | VANAE Kollur",
   },
   description:
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "VANAE",
     locale: "en_IN",
-    title: "VANAE | Luxury 3 & 4 BHK Apartments in Kollur, Hyderabad",
+    title: "VANAE | Luxury 3 & 4 BHK Residences in Kollur, Hyderabad",
     description:
       "Premium 3 & 4 BHK gated community high-rise residences at Kollur, ORR Exit 2, Hyderabad — architecture and landscape as one story.",
     images: [
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "VANAE | Luxury 3 & 4 BHK Apartments in Kollur, Hyderabad",
+    title: "VANAE | Luxury 3 & 4 BHK Residences in Kollur, Hyderabad",
     description:
       "Premium 3 & 4 BHK gated community residences at Kollur, ORR Exit 2, Hyderabad.",
     images: ["/assets/renders/address-twin-towers-dusk-p9.jpg"],

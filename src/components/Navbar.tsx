@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import Image from "next/image";
+import CloudImage from "@/components/CloudImage";
 import Link from "next/link";
 import { siteContent } from "@/data/siteContent";
 import MenuDrawer from "./MenuDrawer";
@@ -134,11 +134,12 @@ export default function Navbar({ onOpenRegister }: NavbarProps) {
               }`}
             >
               <span className="relative inline-flex overflow-hidden">
-                <Image
+                <CloudImage
                   src={siteContent.branding.logoLight}
                   alt={siteContent.branding.name}
                   width={492}
                   height={430}
+                  sizes="120px"
                   priority
                   className={`w-auto origin-center -translate-y-[3px] scale-[1.8] object-contain ${
                     reduceMotion ? "" : "transition-[height] duration-morph"

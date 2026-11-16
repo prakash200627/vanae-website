@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
 import { SITE_ORIGIN, absoluteUrl } from "@/lib/siteUrl";
 
+export const dynamic = "force-static";
+
 /**
  * Crawl guidance only — not an authentication boundary.
  * Middleware remains the security control for /admin and /api/admin.
- * Host / sitemap URLs use SITE_ORIGIN (production domain TO CONFIRM).
+ * Host / sitemap URLs use canonical SITE_ORIGIN.
  */
 export default function robots(): MetadataRoute.Robots {
   return {

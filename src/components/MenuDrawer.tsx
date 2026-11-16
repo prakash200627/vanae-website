@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import Image from "next/image";
+import CloudImage from "@/components/CloudImage";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { siteContent } from "@/data/siteContent";
@@ -168,11 +168,12 @@ export default function MenuDrawer({
             >
               <div className="inline-flex items-center justify-center bg-forest rounded-xl px-2.5 py-1.5 border border-gold/35">
                 <span className="relative inline-flex overflow-hidden">
-                  <Image
+                  <CloudImage
                     src={siteContent.branding.logoLight}
                     alt=""
                     width={492}
                     height={430}
+                    sizes="96px"
                     className="h-8 w-auto origin-center -translate-y-[3px] scale-[1.8] object-contain sm:h-9 md:h-10"
                   />
                 </span>

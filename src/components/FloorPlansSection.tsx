@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
+import CloudImage from "@/components/CloudImage";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { siteContent } from "@/data/siteContent";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
@@ -241,14 +241,13 @@ export default function FloorPlansSection({
                     disabled={!onOpenLightbox}
                   >
                     <div className="relative w-full min-h-[14rem] sm:min-h-[16rem] bg-ivory-soft flex items-center justify-center">
-                      <Image
+                      <CloudImage
                         src={card.src}
                         alt={card.alt}
                         width={card.width}
                         height={card.height}
                         sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 33vw"
                         className="h-auto max-h-[18rem] w-full object-contain"
-                        priority={index < 3}
                         draggable={false}
                       />
                     </div>

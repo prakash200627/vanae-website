@@ -669,12 +669,13 @@ export const siteContent: SiteContent = {
       alt: "VANAE master plan showing Blocks A–F, clubhouse, landscaping, and site roads.",
     },
     /**
-     * Brochure unit sheets from public/assets/floor-plans/ (spaces URL-encoded).
+     * Brochure unit sheets from public/assets/floor-plans/.
+     * Commas and ampersands stay literal: Next.js 404s %2C and %26 in public URLs.
      * Legacy images/floor-plan-*.png and missing plan-*.jpg paths are not used.
      */
     plans: [
       {
-        src: "/assets/floor-plans/Block%20D%2C%20E%20%26%20F%201765%20Sft%20(east).png",
+        src: "/assets/floor-plans/Block D, E & F 1765 Sft (east).png",
         title: "1,765 SFT · Blocks D–F · East",
         caption: "1,765 SFT · Blocks D, E & F · East",
         width: 547,
@@ -683,7 +684,7 @@ export const siteContent: SiteContent = {
         alt: "Unit floor plan drawing for 1,765 square feet, Blocks D, E and F, east orientation.",
       },
       {
-        src: "/assets/floor-plans/Block%20D%2C%20E%20%26%20F%201765%20Sft%20(west).png",
+        src: "/assets/floor-plans/Block D, E & F 1765 Sft (west).png",
         title: "1,765 SFT · Blocks D–F · West",
         caption: "1,765 SFT · Blocks D, E & F · West",
         width: 542,
@@ -692,7 +693,7 @@ export const siteContent: SiteContent = {
         alt: "Unit floor plan drawing for 1,765 square feet, Blocks D, E and F, west orientation.",
       },
       {
-        src: "/assets/floor-plans/Block%20D%20%26%20E%202360%20Sft%20(east).png",
+        src: "/assets/floor-plans/Block D & E 2360 Sft (east).png",
         title: "2,360 SFT · Blocks D & E · East",
         caption: "2,360 SFT · Blocks D & E · East",
         width: 538,
@@ -701,7 +702,7 @@ export const siteContent: SiteContent = {
         alt: "Unit floor plan drawing for 2,360 square feet, Blocks D and E, east orientation.",
       },
       {
-        src: "/assets/floor-plans/Block%20D%20%26%20E%202360%20Sft%20(west).png",
+        src: "/assets/floor-plans/Block D & E 2360 Sft (west).png",
         title: "2,360 SFT · Blocks D & E · West",
         caption: "2,360 SFT · Blocks D & E · West",
         width: 531,
@@ -710,7 +711,7 @@ export const siteContent: SiteContent = {
         alt: "Unit floor plan drawing for 2,360 square feet, Blocks D and E, west orientation.",
       },
       {
-        src: "/assets/floor-plans/Block%20B%2CC%2CD%2CE%20%26%20F%202555%20Sft%20(east).png",
+        src: "/assets/floor-plans/Block B,C,D,E & F 2555 Sft (east).png",
         title: "2,555 SFT · Blocks B–F · East",
         caption: "2,555 SFT · Blocks B, C, D, E & F · East",
         width: 526,
@@ -719,7 +720,7 @@ export const siteContent: SiteContent = {
         alt: "Unit floor plan drawing for 2,555 square feet, Blocks B, C, D, E and F, east orientation.",
       },
       {
-        src: "/assets/floor-plans/Block%20B%2CC%2CD%2CE%20%26%20F%202555%20Sft%20(west).png",
+        src: "/assets/floor-plans/Block B,C,D,E & F 2555 Sft (west).png",
         title: "2,555 SFT · Blocks B–F · West",
         caption: "2,555 SFT · Blocks B, C, D, E & F · West",
         width: 516,

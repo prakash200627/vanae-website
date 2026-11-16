@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import Image from "next/image";
+import CloudImage from "@/components/CloudImage";
 import { siteContent } from "@/data/siteContent";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
 
@@ -21,8 +21,8 @@ export default function LifestyleSection({ onOpenEnquire }: LifestyleSectionProp
   const lifestyle = siteContent.lifestyle;
   const highlights = lifestyle.highlights;
   const listId = useId();
-  /** Default: Event room (index 1) — matches design reference. */
-  const [activeIndex, setActiveIndex] = useState(1);
+  /** Default: 01 Indoor lounge. */
+  const [activeIndex, setActiveIndex] = useState(0);
   const selected = highlights[activeIndex] ?? highlights[1] ?? highlights[0];
 
   const selectIndex = (index: number) => {
@@ -165,7 +165,7 @@ export default function LifestyleSection({ onOpenEnquire }: LifestyleSectionProp
           >
             {selected ? (
               <figure className="relative m-0 mx-auto lg:mx-0 overflow-hidden bg-sage/30 aspect-[3/4] h-[20rem] sm:h-[22rem] lg:h-[24rem] w-auto max-w-full">
-                <Image
+                <CloudImage
                   key={selected.image}
                   src={selected.image}
                   alt={selected.imageAlt}

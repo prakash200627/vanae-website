@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
+import CloudImage from "@/components/CloudImage";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
 export type LightboxItem = {
@@ -176,7 +176,7 @@ export default function LightboxModal({
 
       <div className="relative z-10 max-w-5xl w-full flex flex-col items-center pointer-events-none">
         <div className="relative w-full h-[65vh] sm:h-[75vh] overflow-hidden border border-white/10 bg-black pointer-events-auto">
-          <Image
+          <CloudImage
             src={currentItem.src}
             alt={currentItem.title}
             fill
