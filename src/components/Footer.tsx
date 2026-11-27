@@ -121,14 +121,14 @@ export default function Footer({ onOpenEnquiry }: FooterProps) {
               </h2>
               <dl className="space-y-3 font-sans text-sm text-[#F4EFE6]/80">
                 <div>
-                  <dt className="text-[10px] uppercase tracking-[0.18em] text-[#F4EFE6]/45 mb-1">
+                  <dt className="text-[10px] uppercase tracking-[0.18em] text-[#F4EFE6]/60 mb-1">
                     RERA No.
                   </dt>
                   <dd className="tracking-wide">{footer.reraNumber}</dd>
                 </div>
                 {footer.hmdaNumber ? (
                   <div>
-                    <dt className="text-[10px] uppercase tracking-[0.18em] text-[#F4EFE6]/45 mb-1">
+                    <dt className="text-[10px] uppercase tracking-[0.18em] text-[#F4EFE6]/60 mb-1">
                       HMDA Application No.
                     </dt>
                     <dd className="whitespace-nowrap tabular-nums text-[12px] sm:text-sm lg:text-[13px] xl:text-sm tracking-normal">
@@ -168,7 +168,7 @@ export default function Footer({ onOpenEnquiry }: FooterProps) {
         </div>
 
         <div className="pt-8 md:pt-10 pb-2 flex flex-col gap-3 border-t border-white/10">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] text-[#F4EFE6]/45 font-sans">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] text-[#F4EFE6]/60 font-sans">
             <p>{footer.copyright}</p>
             {socials.length > 0 ? (
               <div className="flex flex-wrap items-center gap-5">
