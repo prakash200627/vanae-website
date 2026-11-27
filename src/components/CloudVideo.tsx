@@ -8,8 +8,8 @@ type CloudVideoProps = React.VideoHTMLAttributes<HTMLVideoElement> & {
 
 const CloudVideo = React.forwardRef<HTMLVideoElement, CloudVideoProps>(
   ({ src, poster, ...rest }, ref) => {
-    const desktopUrl = cloudinaryVideoUrl(src);
-    const mobileUrl = cloudinaryVideoUrl(src, 960);
+    const desktopUrl = cloudinaryVideoUrl(src, { maxWidth: 1600 });
+    const mobileUrl = cloudinaryVideoUrl(src, { maxWidth: 720, quality: "eco" });
     const posterUrl = poster ? resolveCloudinarySrc(poster, "image") : poster;
     const splitRenditions = desktopUrl !== src && mobileUrl !== desktopUrl;
 

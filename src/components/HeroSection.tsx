@@ -22,6 +22,7 @@ export default function HeroSection() {
   const playbackStartedRef = useRef(false);
 
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [introReady, setIntroReady] = useState(false);
   const [useVideo, setUseVideo] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
@@ -31,7 +32,17 @@ export default function HeroSection() {
   const imageSrc = hero.posterSrc;
   const videoSrc = hero.videoSrc?.trim() ?? "";
   const canAttemptVideo =
-    Boolean(videoSrc) && !reduceMotion && !videoFailed;
+    introReady && Boolean(videoSrc) && !reduceMotion && !videoFailed;
+
+  useEffect(() => {
+    const markReady = () => setIntroReady(true);
+    if (document.documentElement.dataset.vanaeIntroComplete === "true") {
+      markReady();
+      return;
+    }
+    window.addEventListener("vanae:intro-complete", markReady);
+    return () => window.removeEventListener("vanae:intro-complete", markReady);
+  }, []);
 
   useEffect(() => {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");

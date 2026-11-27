@@ -139,7 +139,7 @@ export default function LifestyleSection({ onOpenEnquire }: LifestyleSectionProp
                         }`}
                     >
                       <span
-                        className={`font-sans text-xs tracking-[0.18em] tabular-nums shrink-0 ${isActive ? "text-ivory" : "text-gold"
+                        className={`font-sans text-xs tracking-[0.18em] tabular-nums shrink-0 ${isActive ? "text-ivory" : "text-gold-deep"
                           }`}
                         aria-hidden="true"
                       >

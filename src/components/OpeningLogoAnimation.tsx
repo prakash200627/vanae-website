@@ -22,6 +22,7 @@ export default function OpeningLogoAnimation() {
     document.body.style.overflow = "";
     if (typeof window !== "undefined") {
       gsap.set(["#main-navbar", "#hero-content"], { clearProps: "all" });
+      document.documentElement.dataset.vanaeIntroComplete = "true";
       window.dispatchEvent(new CustomEvent("vanae:intro-complete"));
     }
     setIsRendered(false);
@@ -181,7 +182,7 @@ export default function OpeningLogoAnimation() {
               width={492}
               height={430}
               sizes="(max-width: 640px) 86vw, 360px"
-              priority
+              loading="eager"
               className="h-auto max-h-[46svh] w-[min(86vw,15rem)] object-contain pointer-events-none drop-shadow-[0_10px_25px_rgba(0,0,0,0.25)] sm:w-[18.75rem] md:w-[22.5rem]"
             />
           </div>

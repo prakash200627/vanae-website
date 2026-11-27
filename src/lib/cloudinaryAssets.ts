@@ -16,7 +16,7 @@ export function normalizeAssetKey(src: string): string {
   return key.replace(/^\/+/, "").replace(/^assets\//, "");
 }
 
-export const CLOUDINARY_IMAGE_WIDTHS = [640, 960, 1280, 1600] as const;
+export const CLOUDINARY_IMAGE_WIDTHS = [480, 640, 960, 1280, 1600] as const;
 
 export function cloudinaryDeliveryUrl(
   src: string,
@@ -37,23 +37,45 @@ export function resolveCloudinarySrc(
   return cloudinaryDeliveryUrl(src, resource);
 }
 
-/** Width-capped renditions. `src` stays the uncapped URL for browsers without srcset. */
+/**
+ * `c_limit` keeps the original aspect ratio. It does not crop or upscale.
+ * Omit `maxWidth` only to test whether the asset is mapped.
+ */
+export function cloudinaryImageUrl(src: string, maxWidth?: number): string {
+  const transform =
+    typeof maxWidth === "number" ? `f_auto,q_auto,c_limit,w_${maxWidth}` : "f_auto,q_auto";
+  return cloudinaryDeliveryUrl(src, "image", transform);
+}
+
+/** Width-capped renditions. The fallback `src` uses the largest candidate. */
 export function cloudinaryImageSrcSet(
   src: string,
   widths: readonly number[] = CLOUDINARY_IMAGE_WIDTHS
 ): string | undefined {
-  if (cloudinaryDeliveryUrl(src, "image") === src) return undefined;
+  if (cloudinaryImageUrl(src) === src) return undefined;
   return widths
-    .map(
-      (width) =>
-        `${cloudinaryDeliveryUrl(src, "image", `f_auto,q_auto,c_limit,w_${width}`)} ${width}w`
-    )
+    .map((width) => `${cloudinaryImageUrl(src, width)} ${width}w`)
     .join(", ");
 }
 
-export function cloudinaryVideoUrl(src: string, maxWidth?: number): string {
-  const transform = maxWidth
-    ? `f_auto,q_auto,c_limit,w_${maxWidth}`
-    : "f_auto,q_auto";
+type CloudinaryVideoOptions = {
+  maxWidth?: number;
+  /** `eco` is for small screens. Desktop stays on `q_auto`. */
+  quality?: "auto" | "eco";
+};
+
+/**
+ * `c_limit` scales down inside the width and keeps the original aspect ratio.
+ * It does not crop or upscale.
+ */
+export function cloudinaryVideoUrl(
+  src: string,
+  options?: CloudinaryVideoOptions
+): string {
+  const quality = options?.quality === "eco" ? "q_auto:eco" : "q_auto";
+  const transform =
+    typeof options?.maxWidth === "number"
+      ? `f_auto,${quality},c_limit,w_${options.maxWidth}`
+      : `f_auto,${quality}`;
   return cloudinaryDeliveryUrl(src, "video", transform);
 }

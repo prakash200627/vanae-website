@@ -140,7 +140,7 @@ export default function Navbar({ onOpenRegister }: NavbarProps) {
                   width={492}
                   height={430}
                   sizes="120px"
-                  priority
+                  loading="eager"
                   className={`w-auto origin-center -translate-y-[3px] scale-[1.8] object-contain ${
                     reduceMotion ? "" : "transition-[height] duration-morph"
                   } ${

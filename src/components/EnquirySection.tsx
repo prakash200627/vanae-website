@@ -42,7 +42,7 @@ export default function EnquirySection({ onOpenEnquiry }: EnquirySectionProps) {
         <div className="max-w-2xl">
           <p
             data-reveal="eyebrow"
-            className="font-sans text-xs tracking-[0.28em] uppercase text-gold-pill font-semibold mb-4"
+            className="font-sans text-xs tracking-[0.28em] uppercase text-ivory font-semibold mb-4"
           >
             {enquiry.eyebrow}
           </p>
