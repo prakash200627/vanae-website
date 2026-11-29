@@ -6,6 +6,7 @@ import CloudImage from "@/components/CloudImage";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { siteContent } from "@/data/siteContent";
+import { navigateToSection } from "@/lib/sectionNav";
 
 interface MenuDrawerProps {
   isOpen: boolean;
@@ -119,16 +120,10 @@ export default function MenuDrawer({
   ) => {
     onClose();
     if (!href.startsWith("#")) return;
-    const id = href.slice(1);
-    // Defer scroll until drawer closes / scroll-lock clears.
-    window.setTimeout(() => {
-      const target = document.getElementById(id);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }, 40);
-    // Prevent default jump before close animation; we scroll manually.
     event.preventDefault();
+    // Hash is recorded immediately. Scroll waits until the drawer
+    // releases the body scroll lock, then runs through Lenis.
+    navigateToSection(href, 40);
   };
 
   const drawer = (

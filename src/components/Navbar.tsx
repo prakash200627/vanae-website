@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import CloudImage from "@/components/CloudImage";
 import Link from "next/link";
+import { navigateToSection } from "@/lib/sectionNav";
 import { siteContent } from "@/data/siteContent";
 import MenuDrawer from "./MenuDrawer";
 
@@ -121,6 +122,10 @@ export default function Navbar({ onOpenRegister }: NavbarProps) {
         >
           <Link
             href="#home"
+            onClick={(event) => {
+              event.preventDefault();
+              navigateToSection("#home");
+            }}
             className="flex items-center group shrink-0 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm"
             aria-label="VANAE Home"
           >

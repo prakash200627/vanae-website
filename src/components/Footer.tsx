@@ -3,6 +3,7 @@
 import CloudImage from "@/components/CloudImage";
 import Link from "next/link";
 import { siteContent } from "@/data/siteContent";
+import { navigateToSection } from "@/lib/sectionNav";
 
 interface FooterProps {
   onOpenEnquiry?: (trigger: HTMLButtonElement) => void;
@@ -32,6 +33,10 @@ export default function Footer({ onOpenEnquiry }: FooterProps) {
           <div className="md:col-span-4 lg:col-span-3 space-y-5">
             <Link
               href="#home"
+              onClick={(event) => {
+                event.preventDefault();
+                navigateToSection("#home");
+              }}
               className="inline-block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C39663] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A1A15]"
               aria-label="VANAE — Home"
             >
@@ -77,6 +82,10 @@ export default function Footer({ onOpenEnquiry }: FooterProps) {
                   <li key={item.href}>
                     <Link
                       href={item.href}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        navigateToSection(item.href);
+                      }}
                       className="inline-block text-xs sm:text-sm text-[#F4EFE6]/80 hover:text-[#C39663] transition-colors motion-reduce:transition-none py-1.5 font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C39663] rounded-sm"
                     >
                       {item.label}
