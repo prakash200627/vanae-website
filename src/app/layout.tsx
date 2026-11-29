@@ -27,28 +27,27 @@ const bodyFont = Hanken_Grotesk({
 });
 
 /**
- * Metadata uses brochure-verified project facts.
+ * Metadata uses the published Kollur project positioning.
  * Canonical host is https://the-vanae.com.
  */
+const pageTitle = "VANAE by Elegans Nestmakers | 3 & 4 BHK, Kollur";
+const pageDescription =
+  "VANAE by Elegans Nestmakers offers luxury 3 and 4 BHK residences in Kollur, Hyderabad, at Kollur Exit 2 on Nehru Outer Ring Road.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: "VANAE | Luxury 3 & 4 BHK Residences in Kollur, Hyderabad",
-    template: "%s | VANAE Kollur",
+    default: pageTitle,
+    template: "%s | VANAE",
   },
-  description:
-    "Explore VANAE: Premium 3 & 4 BHK gated community high-rise apartments in Kollur near Outer Ring Road Exit 2, Hyderabad. Luxury architecture, clubhouse, and rooted living.",
+  description: pageDescription,
   keywords: [
-    "new residential projects in Kollur",
-    "upcoming gated community projects Kollur",
-    "premium apartments for sale in Kollur",
-    "apartments near Outer Ring Road Kollur",
-    "residential properties near Kollur ORR",
-    "Kollur Hyderabad real estate projects",
-    "luxury high-rise apartments Kollur",
-    "3 BHK gated community apartments Kollur",
-    "premium 3 BHK flats Kollur price",
-    "top gated communities in Kollur Hyderabad",
+    "VANAE by Elegans Nestmakers",
+    "VANAE Kollur",
+    "apartments in Kollur Hyderabad",
+    "luxury 3 BHK apartments in Kollur",
+    "luxury 4 BHK apartments in Kollur",
+    "residential apartments in Kollur Hyderabad",
   ],
   alternates: {
     canonical: "/",
@@ -58,23 +57,21 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "VANAE",
     locale: "en_IN",
-    title: "VANAE | Luxury 3 & 4 BHK Residences in Kollur, Hyderabad",
-    description:
-      "Premium 3 & 4 BHK gated community high-rise residences at Kollur, ORR Exit 2, Hyderabad — architecture and landscape as one story.",
+    title: pageTitle,
+    description: pageDescription,
     images: [
       {
         url: "/assets/renders/address-twin-towers-dusk-p9.jpg",
         width: 2400,
         height: 1544,
-        alt: "VANAE — Luxury 3 & 4 BHK Apartments in Kollur, Hyderabad",
+        alt: "Architectural render of VANAE towers at dusk with landscaped grounds and clubhouse podium.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "VANAE | Luxury 3 & 4 BHK Residences in Kollur, Hyderabad",
-    description:
-      "Premium 3 & 4 BHK gated community residences at Kollur, ORR Exit 2, Hyderabad.",
+    title: pageTitle,
+    description: pageDescription,
     images: ["/assets/renders/address-twin-towers-dusk-p9.jpg"],
   },
   robots: {
@@ -93,27 +90,57 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const projectAddress = {
+    "@type": "PostalAddress",
+    streetAddress:
+      "Kollur Exit 2, Nehru Outer Ring Road, Nagulapalli, Edulnagulapally",
+    addressLocality: "Kollur, Hyderabad",
+    addressRegion: "Telangana",
+    postalCode: "502300",
+    addressCountry: "IN",
+  };
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "ApartmentComplex",
-    name: "VANAE",
-    url: SITE_ORIGIN,
-    description:
-      "Premium 3 & 4 BHK residences located at Kollur Exit 2, Nehru Outer Ring Road, Hyderabad.",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Kollur Exit 2, Nehru Outer Ring Road, Nagulapalli, Edulnagulapally",
-      addressLocality: "Kollur, Hyderabad",
-      addressRegion: "Telangana",
-      postalCode: "502300",
-      addressCountry: "IN",
-    },
-    amenityFeature: [
-      { "@type": "LocationFeatureSpecification", name: "The Clubhouse" },
-      { "@type": "LocationFeatureSpecification", name: "Curated Outdoor Amenities" },
-      { "@type": "LocationFeatureSpecification", name: "Biophilic Landscape" },
-      { "@type": "LocationFeatureSpecification", name: "Swimming Pool" },
-      { "@type": "LocationFeatureSpecification", name: "Super Gym & Fitness Studio" },
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_ORIGIN}/#organization`,
+        name: "VANAE",
+        url: SITE_ORIGIN,
+        logo: `${SITE_ORIGIN}/assets/icons/vanae-logo.jpg`,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_ORIGIN}/#website`,
+        name: "VANAE",
+        url: SITE_ORIGIN,
+        inLanguage: "en-IN",
+        publisher: { "@id": `${SITE_ORIGIN}/#organization` },
+      },
+      {
+        "@type": "ApartmentComplex",
+        "@id": `${SITE_ORIGIN}/#residence`,
+        name: "VANAE by Elegans Nestmakers",
+        url: SITE_ORIGIN,
+        description: pageDescription,
+        address: projectAddress,
+        hasMap:
+          "https://www.google.com/maps?q=F68X+W73+VANAE+by+Elegans+Nestmakers,+Nagulapalli,+Hyderabad,+Telangana+502300,+India",
+        amenityFeature: [
+          { "@type": "LocationFeatureSpecification", name: "The Clubhouse" },
+          {
+            "@type": "LocationFeatureSpecification",
+            name: "Curated Outdoor Amenities",
+          },
+          { "@type": "LocationFeatureSpecification", name: "Biophilic Landscape" },
+          { "@type": "LocationFeatureSpecification", name: "Swimming Pool" },
+          {
+            "@type": "LocationFeatureSpecification",
+            name: "Super Gym & Fitness Studio",
+          },
+        ],
+      },
     ],
   };
 

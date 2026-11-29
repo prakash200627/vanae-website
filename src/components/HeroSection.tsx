@@ -279,7 +279,7 @@ export default function HeroSection() {
       >
         <CloudImage
           src={imageSrc}
-          alt=""
+          alt="Architectural render of VANAE towers at dusk with landscaped grounds and clubhouse podium."
           fill
           priority
           sizes="100vw"

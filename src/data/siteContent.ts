@@ -907,8 +907,8 @@ export const siteContent: SiteContent = {
     tag: "Location",
     headingLines: ["Kollur,", "Hyderabad."],
     copy:
-      "",
-    publicPlace: "",
+      "VANAE by Elegans Nestmakers is in Kollur, Hyderabad, at Kollur Exit 2 on Nehru Outer Ring Road. The project offers luxury 3 and 4 BHK residences.",
+    publicPlace: "Kollur, Hyderabad",
     approvalNote:
       "",
     siteAddress:
@@ -920,7 +920,7 @@ export const siteContent: SiteContent = {
      */
     mapImage: "/assets/brand-art/vanae-location-map.jpg",
     mapImageAlt:
-      "Illustrated map showing VANAE at Kollur Exit 2 and nearby routes.",
+      "Illustrated map showing VANAE at Kollur Exit 2, Hyderabad.",
     imageApproved: true,
     openMapsUrl:
       "https://maps.app.goo.gl/XbCLPuLVijcJeGreA?g_st=ic",
