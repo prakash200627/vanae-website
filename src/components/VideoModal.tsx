@@ -80,17 +80,35 @@ export default function VideoModal({
     onClose();
   };
 
+  const clearPlaybackError = () => setMediaError(null);
+
   const handlePlayClick = async () => {
     const video = videoRef.current;
     if (!video) return;
     try {
       await video.play();
       setShowPlayOverlay(false);
+      clearPlaybackError();
     } catch {
       setMediaError(
         "Playback could not start. Use the video controls, or try again."
       );
     }
+  };
+
+  const handleMediaError = (event: React.SyntheticEvent<HTMLVideoElement>) => {
+    const video = event.currentTarget;
+    // Source errors bubble before the browser finishes trying the next candidate.
+    // Decide on the next turn, once networkState reflects the final choice.
+    window.setTimeout(() => {
+      if (!video.isConnected) return;
+      if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) return;
+      const exhausted =
+        video.error != null ||
+        video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE;
+      if (!exhausted) return;
+      setMediaError("The video could not be loaded. Please try again later.");
+    }, 0);
   };
 
   return (
@@ -131,19 +149,24 @@ export default function VideoModal({
               playsInline
               preload="metadata"
               className="w-full h-full object-contain bg-black"
-              onPlay={() => setShowPlayOverlay(false)}
+              onPlay={() => {
+                setShowPlayOverlay(false);
+                clearPlaybackError();
+              }}
+              onPlaying={clearPlaybackError}
+              onLoadedData={(event) => {
+                if (event.currentTarget.error == null) clearPlaybackError();
+              }}
+              onCanPlay={(event) => {
+                if (event.currentTarget.error == null) clearPlaybackError();
+              }}
               onPause={(event) => {
                 if (event.currentTarget.currentTime === 0) {
                   setShowPlayOverlay(true);
                 }
-              }
-              }
+              }}
               onEnded={() => setShowPlayOverlay(true)}
-              onError={() =>
-                setMediaError(
-                  "The video could not be loaded. Please try again later."
-                )
-              }
+              onError={handleMediaError}
             />
 
             {showPlayOverlay && !mediaError ? (
