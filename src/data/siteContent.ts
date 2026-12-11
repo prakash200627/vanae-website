@@ -17,8 +17,6 @@ export interface SiteContent {
     majorStatement: string;
     supportingCopy: string;
     ctaText: string;
-    /** Required disclosure while the hero film carries an AI / CGI watermark. */
-    impressionNote: string;
     /** Provisional figures — not shown in the hero until client-approved. */
     facts: string[];
   };
@@ -257,8 +255,6 @@ export interface SiteContent {
     hmdaNumber: string;
     /** Conceptual imagery / brochure disclaimer. */
     disclaimer: string;
-    /** Site-wide film/stills disclosure. */
-    impressionNote: string;
   };
   whatsapp?: {
     phoneNumber?: string;
@@ -300,7 +296,6 @@ export const siteContent: SiteContent = {
     majorStatement: "Where architecture and landscape form one story.",
     supportingCopy: "3 & 4 BHK residences at Kollur, by ORR Exit 2, Hyderabad.",
     ctaText: "Enquire",
-    impressionNote: "Artist’s impression. Imagery is illustrative.",
     facts: [
       "3 & 4 BHK",
       "36 Floors",
@@ -1086,6 +1081,5 @@ export const siteContent: SiteContent = {
     hmdaNumber: "005898/HMDA/01761/SWBP/SKP2/2025",
     /** Cleared from public footer — do not reintroduce unverified legal-offer / impression copy here. */
     disclaimer: "",
-    impressionNote: "",
   },
 };

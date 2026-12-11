@@ -351,12 +351,6 @@ export default function HeroSection() {
         <p className="pointer-events-none mt-4 sm:mt-5 max-w-md font-sans text-sm sm:text-base text-ivory/85 leading-relaxed tracking-wide drop-shadow-[0_1px_12px_rgba(10,26,21,0.7)]">
           {hero.supportingCopy}
         </p>
-
-        {hero.impressionNote ? (
-          <p className="pointer-events-none mt-3 sm:mt-4 max-w-md font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-ivory/65 leading-relaxed drop-shadow-[0_1px_10px_rgba(10,26,21,0.65)]">
-            {hero.impressionNote}
-          </p>
-        ) : null}
       </div>
     </section>
   );
