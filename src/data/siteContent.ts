@@ -214,6 +214,7 @@ export interface SiteContent {
     heading: string;
     supportingCopy: string;
     ctaText: string;
+    processSteps: { title: string; copy: string }[];
   };
   gallery: {
     tag: string;
@@ -293,7 +294,8 @@ export const siteContent: SiteContent = {
     posterSrc: "/assets/renders/address-twin-towers-dusk-p9.jpg",
     scrollText: "Discover Vanae",
     badgeText: "VANAE",
-    majorStatement: "Where architecture and landscape form one story.",
+    majorStatement:
+      "VANAE — where architecture and landscape form one story.",
     supportingCopy: "3 & 4 BHK residences at Kollur, by ORR Exit 2, Hyderabad.",
     ctaText: "Enquire",
     facts: [
@@ -518,8 +520,7 @@ export const siteContent: SiteContent = {
         ],
         image: "/assets/renders/towers-day-p10.jpg",
         imageAlt:
-          "Architectural render of the VANAE entrance plaza and towers by day.",
-        imageCaption: "Illustrative architectural render",
+          "Architectural render of the VANAE entrance plaza and towers by day.",
         imageApproved: true,
       },
       {
@@ -536,8 +537,7 @@ export const siteContent: SiteContent = {
         ],
         image: "/assets/amenity-photos/lawn-garden.jpg",
         imageAlt:
-          "Illustrative landscaped lawn bordered by flowering beds and trees.",
-        imageCaption: "Illustrative landscape imagery",
+          "Landscaped lawn bordered by flowering beds and trees at VANAE.",
         imageApproved: true,
       },
       {
@@ -545,8 +545,7 @@ export const siteContent: SiteContent = {
         items: ["Yoga Deck", "Meditation Lawn"],
         image: "/assets/amenity-photos/yoga.jpg",
         imageAlt:
-          "Lifestyle photograph of outdoor yoga and meditation amid greenery.",
-        imageCaption: "Illustrative lifestyle photography",
+          "Lifestyle photograph of outdoor yoga and meditation amid greenery.",
         imageApproved: true,
       },
       {
@@ -554,8 +553,7 @@ export const siteContent: SiteContent = {
         items: ["Kids’ Play Area", "Senior Citizens’ Corner"],
         image: "/assets/amenity-photos/swing-play.jpg",
         imageAlt:
-          "Lifestyle photograph of a child leaping from a swing above a lawn.",
-        imageCaption: "Illustrative lifestyle photography",
+          "Lifestyle photograph of a child leaping from a swing above a lawn.",
         imageApproved: true,
       },
       {
@@ -568,8 +566,7 @@ export const siteContent: SiteContent = {
         ],
         image: "/assets/amenity-photos/basketball-court.jpg",
         imageAlt:
-          "Architectural render of an outdoor basketball court among trees.",
-        imageCaption: "Illustrative architectural render",
+          "Architectural render of an outdoor basketball court among trees.",
         imageApproved: true,
       },
     ],
@@ -591,15 +588,18 @@ export const siteContent: SiteContent = {
           "Reading Lounge",
           "Salon",
         ],
-        imageApproved: false,
+        /** Clubhouse atrium lounge — already mapped to Work & Convenience / Reading Lounge. */
+        image: "/assets/renders/atrium-lounge-p25.jpg",
+        imageAlt:
+          "Clubhouse atrium lounge with seating — a shared Work & Convenience interior at VANAE.",
+        imageApproved: true,
       },
       {
         name: "Wellness & Mindfulness",
         items: ["Spa", "Sauna", "Physiotherapy Clinic"],
         image: "/assets/amenity-photos/spa.jpg",
         imageAlt:
-          "Lifestyle photograph of a spa treatment room with candles and linens.",
-        imageCaption: "Illustrative lifestyle photography",
+          "Lifestyle photograph of a spa treatment room with candles and linens.",
         imageApproved: true,
       },
       {
@@ -615,8 +615,7 @@ export const siteContent: SiteContent = {
         ],
         image: "/assets/amenity-photos/gym.jpg",
         imageAlt:
-          "Architectural render of a contemporary gym and fitness studio.",
-        imageCaption: "Illustrative architectural render",
+          "Architectural render of a contemporary gym and fitness studio.",
         imageApproved: true,
       },
       {
@@ -630,8 +629,7 @@ export const siteContent: SiteContent = {
         ],
         image: "/assets/amenity-photos/banquet-hall.jpg",
         imageAlt:
-          "Architectural render of a formal banquet hall with stage and seating.",
-        imageCaption: "Illustrative architectural render",
+          "Architectural render of a formal banquet hall with stage and seating.",
         imageApproved: true,
       },
     ],
@@ -924,8 +922,22 @@ export const siteContent: SiteContent = {
     eyebrow: "Enquiry",
     heading: "Begin a private conversation.",
     supportingCopy:
-      "Share a few details when you are ready. The form opens only when you choose — nothing appears uninvited.",
+      "Share a few details when you are ready. Our team responds personally — there is no public phone or email published on this site.",
     ctaText: "Open enquiry form",
+    processSteps: [
+      {
+        title: "Share your interest",
+        copy: "Tell us your name, email and mobile number — only what we need to respond thoughtfully.",
+      },
+      {
+        title: "A private follow-up",
+        copy: "Our team reviews each enquiry personally. There is no public phone or email published on this site.",
+      },
+      {
+        title: "Continue the conversation",
+        copy: "We reply with project information suited to your interest in VANAE at Kollur, Hyderabad.",
+      },
+    ],
   },
   gallery: {
     tag: "Gallery",

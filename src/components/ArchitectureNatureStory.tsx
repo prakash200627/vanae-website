@@ -6,6 +6,7 @@ import { Play } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { siteContent } from "@/data/siteContent";
+import { useSiteChromeOptional } from "@/components/siteChrome";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
 import { prefersReducedMotion } from "@/lib/motion";
 
@@ -20,6 +21,8 @@ interface ArchitectureNatureStoryProps {
 export default function ArchitectureNatureStory({
   onPlayVideo,
 }: ArchitectureNatureStoryProps) {
+  const chrome = useSiteChromeOptional();
+  const playVideo = onPlayVideo ?? (chrome ? () => chrome.openVideo() : undefined);
   const sectionRef = useRef<HTMLElement>(null);
   useSectionReveal(sectionRef);
   const story = siteContent.rootedStory;
@@ -152,18 +155,18 @@ export default function ArchitectureNatureStory({
           })}
         </div>
 
-        {onPlayVideo && (
+        {playVideo ? (
           <div className="mt-10 md:mt-12 pt-6 border-t border-ivory/10">
             <button
               type="button"
-              onClick={onPlayVideo}
+              onClick={playVideo}
               className="inline-flex items-center gap-3 min-h-[48px] px-6 py-3 rounded-full border border-ivory/25 hover:border-gold text-ivory hover:text-gold font-sans text-xs tracking-[0.2em] uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <Play className="w-4 h-4" aria-hidden="true" />
               {story.videoCtaText}
             </button>
           </div>
-        )}
+        ) : null}
       </div>
     </section>
   );

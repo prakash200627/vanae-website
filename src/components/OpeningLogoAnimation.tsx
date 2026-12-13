@@ -3,6 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import CloudImage from "@/components/CloudImage";
 import { gsap } from "gsap";
+import {
+  ensureDocumentScrollPolicy,
+  peekHomeScrollRestore,
+} from "@/lib/homeScrollRestore";
 
 export default function OpeningLogoAnimation() {
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -29,11 +33,17 @@ export default function OpeningLogoAnimation() {
   };
 
   useEffect(() => {
-    // Force scroll to top on homepage refresh/entry so the intro begins at position 0
+    ensureDocumentScrollPolicy();
+
+    // Returning from a SEO detail page (client nav) — skip intro so scroll can restore.
+    // Refresh clears the saved Y in ensureDocumentScrollPolicy, so intro still runs.
+    if (peekHomeScrollRestore() != null) {
+      finishAnimation();
+      return;
+    }
+
+    // Fresh homepage entry — begin intro at the top.
     if (typeof window !== "undefined") {
-      if ("scrollRestoration" in window.history) {
-        window.history.scrollRestoration = "manual";
-      }
       window.scrollTo(0, 0);
     }
 

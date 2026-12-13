@@ -9,12 +9,30 @@ type SectionScroller = {
     target: number | string | HTMLElement,
     options?: { immediate?: boolean; force?: boolean }
   ) => void;
+  /** Lenis exposes the current scroll offset as `scroll`. */
+  scroll?: number;
 };
 
 let scroller: SectionScroller | null = null;
 
 export function registerSectionScroller(instance: SectionScroller | null) {
   scroller = instance;
+}
+
+/** Current page scroll Y — prefers Lenis when registered. */
+export function getPageScrollY(): number {
+  if (typeof scroller?.scroll === "number") return scroller.scroll;
+  if (typeof window === "undefined") return 0;
+  return window.scrollY || document.documentElement.scrollTop || 0;
+}
+
+/** Absolute scroll restore through Lenis (or native fallback). */
+export function scrollToY(y: number, immediate = true) {
+  const options = { immediate, force: true as const };
+  if (scroller) scroller.scrollTo(y, options);
+  else if (typeof window !== "undefined") {
+    window.scrollTo({ top: y, behavior: immediate ? "auto" : "smooth" });
+  }
 }
 
 export function sectionIdFromHash(hash = window.location.hash) {

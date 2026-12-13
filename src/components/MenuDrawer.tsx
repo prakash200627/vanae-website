@@ -4,8 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import CloudImage from "@/components/CloudImage";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { siteContent } from "@/data/siteContent";
+import { resolveHashHref } from "@/lib/hashNav";
 import { navigateToSection } from "@/lib/sectionNav";
 
 interface MenuDrawerProps {
@@ -28,6 +30,7 @@ export default function MenuDrawer({
   onClose,
   triggerRef,
 }: MenuDrawerProps) {
+  const pathname = usePathname();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [mounted, setMounted] = useState(false);
@@ -120,6 +123,9 @@ export default function MenuDrawer({
   ) => {
     onClose();
     if (!href.startsWith("#")) return;
+    // On the homepage, keep in-page hash scrolling.
+    // On SEO pages, allow navigation to /#section on the full homepage.
+    if (pathname !== "/") return;
     event.preventDefault();
     // Hash is recorded immediately. Scroll waits until the drawer
     // releases the body scroll lock, then runs through Lenis.
@@ -156,7 +162,7 @@ export default function MenuDrawer({
         >
           <header className="shrink-0 flex items-start justify-between gap-4 mb-4 sm:mb-5">
             <Link
-              href="#home"
+              href={resolveHashHref("#home", pathname)}
               onClick={(event) => handleNavClick(event, "#home")}
               className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm"
               aria-label="VANAE Home"
@@ -198,7 +204,7 @@ export default function MenuDrawer({
               {navItems.map((item) => (
                 <li key={item.href}>
                   <Link
-                    href={item.href}
+                    href={resolveHashHref(item.href, pathname)}
                     onClick={(event) => handleNavClick(event, item.href)}
                     className="group block py-1.5 sm:py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ink rounded-sm"
                   >

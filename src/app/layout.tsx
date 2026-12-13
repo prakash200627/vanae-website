@@ -29,6 +29,7 @@ const bodyFont = Hanken_Grotesk({
 /**
  * Metadata uses the published Kollur project positioning.
  * Canonical host is https://the-vanae.com.
+ * Marketing JSON-LD lives in the (site) layout so admin stays clear.
  */
 const pageTitle = "VANAE by Elegans Nestmakers | 3 & 4 BHK, Kollur";
 const pageDescription =
@@ -49,12 +50,8 @@ export const metadata: Metadata = {
     "luxury 4 BHK apartments in Kollur",
     "residential apartments in Kollur Hyderabad",
   ],
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
-    url: "/",
     siteName: "VANAE",
     locale: "en_IN",
     title: pageTitle,
@@ -90,71 +87,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const projectAddress = {
-    "@type": "PostalAddress",
-    streetAddress:
-      "Kollur Exit 2, Nehru Outer Ring Road, Nagulapalli, Edulnagulapally",
-    addressLocality: "Kollur, Hyderabad",
-    addressRegion: "Telangana",
-    postalCode: "502300",
-    addressCountry: "IN",
-  };
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${SITE_ORIGIN}/#organization`,
-        name: "VANAE",
-        url: SITE_ORIGIN,
-        logo: `${SITE_ORIGIN}/assets/icons/vanae-logo.jpg`,
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${SITE_ORIGIN}/#website`,
-        name: "VANAE",
-        url: SITE_ORIGIN,
-        inLanguage: "en-IN",
-        publisher: { "@id": `${SITE_ORIGIN}/#organization` },
-      },
-      {
-        "@type": "ApartmentComplex",
-        "@id": `${SITE_ORIGIN}/#residence`,
-        name: "VANAE by Elegans Nestmakers",
-        url: SITE_ORIGIN,
-        description: pageDescription,
-        address: projectAddress,
-        hasMap:
-          "https://www.google.com/maps?q=F68X+W73+VANAE+by+Elegans+Nestmakers,+Nagulapalli,+Hyderabad,+Telangana+502300,+India",
-        amenityFeature: [
-          { "@type": "LocationFeatureSpecification", name: "The Clubhouse" },
-          {
-            "@type": "LocationFeatureSpecification",
-            name: "Curated Outdoor Amenities",
-          },
-          { "@type": "LocationFeatureSpecification", name: "Biophilic Landscape" },
-          { "@type": "LocationFeatureSpecification", name: "Swimming Pool" },
-          {
-            "@type": "LocationFeatureSpecification",
-            name: "Super Gym & Fitness Studio",
-          },
-        ],
-      },
-    ],
-  };
-
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${displayFont.variable} ${bodyFont.variable}`}
     >
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
       <body className="antialiased bg-ink text-ivory font-sans selection:bg-gold selection:text-ink">
         <SmoothScroll>
           <CustomCursor />

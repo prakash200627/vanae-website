@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef } from "react";
 import CloudImage from "@/components/CloudImage";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { resolveHashHref } from "@/lib/hashNav";
 import { navigateToSection } from "@/lib/sectionNav";
 import { siteContent } from "@/data/siteContent";
 import MenuDrawer from "./MenuDrawer";
@@ -24,6 +26,7 @@ const MORPH_LOCK_MS = 500;
  * Scroll never opens the menu — only the explicit MENU control does.
  */
 export default function Navbar({ onOpenRegister }: NavbarProps) {
+  const pathname = usePathname();
   const [isCompact, setIsCompact] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -99,6 +102,10 @@ export default function Navbar({ onOpenRegister }: NavbarProps) {
     };
   }, [isCompact, reduceMotion]);
 
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [pathname]);
+
   const motionClass = reduceMotion
     ? "transition-none"
     : "transition-[top,left,right,width,max-width,height,padding,border-radius,background-color,border-color,box-shadow,backdrop-filter,transform] duration-morph ease-morph";
@@ -121,8 +128,9 @@ export default function Navbar({ onOpenRegister }: NavbarProps) {
           } ${reduceMotion ? "" : "transition-[padding,gap] duration-morph ease-morph"}`}
         >
           <Link
-            href="#home"
+            href={resolveHashHref("#home", pathname)}
             onClick={(event) => {
+              if (pathname !== "/") return;
               event.preventDefault();
               navigateToSection("#home");
             }}

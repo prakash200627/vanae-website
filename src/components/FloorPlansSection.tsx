@@ -1,9 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import CloudImage from "@/components/CloudImage";
+import SeoDetailLink from "@/components/SeoDetailLink";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { siteContent } from "@/data/siteContent";
+import { useSiteChromeOptional } from "@/components/siteChrome";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
 import { prefersReducedMotion } from "@/lib/motion";
 
@@ -20,6 +23,10 @@ interface FloorPlansSectionProps {
     index: number,
     trigger: HTMLElement | null
   ) => void;
+  asPageHeading?: boolean;
+  detailLink?: { href: string; label: string };
+  /** Homepage: master-plan preview links to the detailed floor-plans page. */
+  imageHref?: string;
 }
 
 type CarouselCard = {
@@ -39,12 +46,21 @@ type CarouselCard = {
 export default function FloorPlansSection({
   onOpenPlans,
   onOpenLightbox,
+  asPageHeading = false,
+  detailLink,
+  imageHref,
 }: FloorPlansSectionProps) {
+  const chrome = useSiteChromeOptional();
+  const openPlans =
+    onOpenPlans ??
+    (chrome ? () => chrome.openEnquiry("Request floor plans") : undefined);
+  const openLightbox = onOpenLightbox ?? chrome?.openLightbox;
   const sectionRef = useRef<HTMLElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   useSectionReveal(sectionRef);
   const content = siteContent.floorPlans;
   const { masterPlan } = content;
+  const HeadingTag = asPageHeading ? "h1" : "h2";
 
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
@@ -125,7 +141,7 @@ export default function FloorPlansSection({
   const openAt = (src: string, trigger: HTMLElement | null) => {
     const index = lightboxItems.findIndex((item) => item.src === src);
     if (index < 0) return;
-    onOpenLightbox?.(lightboxItems, index, trigger);
+    openLightbox?.(lightboxItems, index, trigger);
   };
 
   const onScrollerKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -154,7 +170,7 @@ export default function FloorPlansSection({
             >
               Floor plans
             </p>
-            <h2
+            <HeadingTag
               data-reveal="heading"
               id="floor-plans-heading"
               className="font-serif text-fluid-2xl md:text-fluid-3xl text-charcoal font-normal tracking-tight"
@@ -164,7 +180,7 @@ export default function FloorPlansSection({
                   {line}
                 </span>
               ))}
-            </h2>
+            </HeadingTag>
 
             <div className="space-y-4 font-sans text-stone text-fluid-base leading-relaxed max-w-xl">
               {content.paragraphs.map((paragraph) => (
@@ -180,13 +196,21 @@ export default function FloorPlansSection({
             >
               {content.approvalNote}
             </p>
+
+            {detailLink ? (
+              <div data-reveal="item" className="pt-1">
+                <SeoDetailLink href={detailLink.href}>
+                  {detailLink.label}
+                </SeoDetailLink>
+              </div>
+            ) : null}
           </div>
 
           <div className="lg:col-span-5 flex flex-wrap items-center gap-3 lg:justify-end">
-            {onOpenPlans ? (
+            {openPlans ? (
               <button
                 type="button"
-                onClick={onOpenPlans}
+                onClick={openPlans}
                 className="inline-flex items-center justify-center min-h-[48px] px-8 py-3 rounded-full bg-gold hover:bg-gold-dark text-ink font-sans font-semibold text-xs tracking-[0.2em] uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-soft"
               >
                 {content.btnText}
@@ -226,20 +250,10 @@ export default function FloorPlansSection({
               onKeyDown={onScrollerKeyDown}
               className="flex gap-4 overflow-x-auto overscroll-x-contain scroll-smooth snap-x snap-mandatory pb-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
-              {cards.map((card, index) => (
-                <article
-                  key={card.src}
-                  data-plan-card
-                  data-reveal="item"
-                  className="snap-start shrink-0 w-[85%] sm:w-[calc(50%-0.5rem)] lg:w-[calc((100%-2rem)/3)]"
-                >
-                  <button
-                    type="button"
-                    onClick={(event) => openAt(card.src, event.currentTarget)}
-                    className="group flex h-full w-full flex-col text-left border border-ivory-border bg-ivory p-3 sm:p-4 transition-colors hover:border-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-soft"
-                    aria-label={`Enlarge ${card.title}`}
-                    disabled={!onOpenLightbox}
-                  >
+              {cards.map((card, index) => {
+                const isMasterPreview = index === 0 && Boolean(imageHref);
+                const media = (
+                  <>
                     <div className="relative w-full min-h-[14rem] sm:min-h-[16rem] bg-ivory-soft flex items-center justify-center">
                       <CloudImage
                         src={card.src}
@@ -247,7 +261,11 @@ export default function FloorPlansSection({
                         width={card.width}
                         height={card.height}
                         sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 33vw"
-                        className="h-auto max-h-[18rem] w-full object-contain"
+                        className={`h-auto max-h-[18rem] w-full object-contain ${
+                          isMasterPreview
+                            ? "transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none"
+                            : ""
+                        }`}
                         draggable={false}
                       />
                     </div>
@@ -262,15 +280,50 @@ export default function FloorPlansSection({
                           {card.caption}
                         </p>
                       </div>
-                      {onOpenLightbox ? (
+                      {isMasterPreview ? (
+                        <span className="shrink-0 font-sans text-[10px] uppercase tracking-[0.18em] text-forest group-hover:underline">
+                          View plans
+                        </span>
+                      ) : openLightbox ? (
                         <span className="shrink-0 font-sans text-[10px] uppercase tracking-[0.18em] text-forest group-hover:underline">
                           Enlarge
                         </span>
                       ) : null}
                     </div>
-                  </button>
-                </article>
-              ))}
+                  </>
+                );
+
+                return (
+                  <article
+                    key={card.src}
+                    data-plan-card
+                    data-reveal="item"
+                    className="snap-start shrink-0 w-[85%] sm:w-[calc(50%-0.5rem)] lg:w-[calc((100%-2rem)/3)]"
+                  >
+                    {isMasterPreview && imageHref ? (
+                      <Link
+                        href={imageHref}
+                        className="group flex h-full w-full flex-col text-left border border-ivory-border bg-ivory p-3 sm:p-4 transition-colors hover:border-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-soft"
+                        aria-label="View all VANAE floor plans"
+                      >
+                        {media}
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={(event) =>
+                          openAt(card.src, event.currentTarget)
+                        }
+                        className="group flex h-full w-full flex-col text-left border border-ivory-border bg-ivory p-3 sm:p-4 transition-colors hover:border-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-soft"
+                        aria-label={`Enlarge ${card.title}`}
+                        disabled={!openLightbox}
+                      >
+                        {media}
+                      </button>
+                    )}
+                  </article>
+                );
+              })}
             </div>
 
             {canNext ? (

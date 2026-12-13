@@ -2,8 +2,11 @@
 
 import CloudImage from "@/components/CloudImage";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { siteContent } from "@/data/siteContent";
+import { resolveHashHref } from "@/lib/hashNav";
 import { navigateToSection } from "@/lib/sectionNav";
+import { useSiteChromeOptional } from "@/components/siteChrome";
 
 interface FooterProps {
   onOpenEnquiry?: (trigger: HTMLButtonElement) => void;
@@ -14,6 +17,14 @@ interface FooterProps {
  * Background #0A1A15 · text #F4EFE6 · accents #C39663.
  */
 export default function Footer({ onOpenEnquiry }: FooterProps) {
+  const pathname = usePathname();
+  const chrome = useSiteChromeOptional();
+  const openEnquiry =
+    onOpenEnquiry ??
+    (chrome
+      ? (trigger: HTMLButtonElement) =>
+          chrome.openEnquiry("Your enquiry", { trigger })
+      : undefined);
   const navLinks = siteContent.navigation;
   const email = siteContent.contact.email.trim();
   const phone = siteContent.contact.phone.trim();
@@ -25,15 +36,16 @@ export default function Footer({ onOpenEnquiry }: FooterProps) {
   return (
     <footer
       id="footer"
-      className="relative bg-[#0A1A15] text-[#F4EFE6] border-t border-white/10 pb-28 sm:pb-24"
+      className="relative bg-[#0A1A15] text-[#F4EFE6] border-t border-white/10 pb-12 sm:pb-10"
     >
       <div className="vanae-container pt-16 md:pt-20 lg:pt-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-10 lg:gap-12 pb-12 md:pb-14 border-b border-white/10">
           {/* Brand */}
           <div className="md:col-span-4 lg:col-span-3 space-y-5">
             <Link
-              href="#home"
+              href={resolveHashHref("#home", pathname)}
               onClick={(event) => {
+                if (pathname !== "/") return;
                 event.preventDefault();
                 navigateToSection("#home");
               }}
@@ -60,15 +72,15 @@ export default function Footer({ onOpenEnquiry }: FooterProps) {
               {footer.brandDescription}
             </p>
 
-            {onOpenEnquiry && (
+            {openEnquiry ? (
               <button
                 type="button"
-                onClick={(event) => onOpenEnquiry(event.currentTarget)}
+                onClick={(event) => openEnquiry(event.currentTarget)}
                 className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-full border border-[#C39663]/55 text-[#C39663] hover:bg-[#C39663] hover:text-[#0A1A15] font-sans text-xs tracking-[0.18em] uppercase transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C39663] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A1A15]"
               >
                 Enquire
               </button>
-            )}
+            ) : null}
           </div>
 
           {/* Explore */}
@@ -81,8 +93,9 @@ export default function Footer({ onOpenEnquiry }: FooterProps) {
                 {navLinks.map((item) => (
                   <li key={item.href}>
                     <Link
-                      href={item.href}
+                      href={resolveHashHref(item.href, pathname)}
                       onClick={(event) => {
+                        if (pathname !== "/") return;
                         event.preventDefault();
                         navigateToSection(item.href);
                       }}
@@ -176,7 +189,7 @@ export default function Footer({ onOpenEnquiry }: FooterProps) {
           </div>
         </div>
 
-        <div className="pt-8 md:pt-10 pb-2 flex flex-col gap-3 border-t border-white/10">
+        <div className="pt-6 md:pt-7 pb-0 flex flex-col gap-3 border-t border-white/10">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] text-[#F4EFE6]/60 font-sans">
             <p>{footer.copyright}</p>
             {socials.length > 0 ? (

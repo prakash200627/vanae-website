@@ -19,7 +19,6 @@ import type { Config } from "tailwindcss";
  */
 const config: Config = {
   content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
@@ -29,6 +28,8 @@ const config: Config = {
         forest: {
           DEFAULT: "#0D5A46",
           deep: "#093F31",
+          /** Muted jade — SEO related-page nav strip (distinct from ink footer) */
+          jade: "#164638",
           /** Alias → ink (Rooted Living forest-black) */
           nearBlack: "#0A1A15",
         },

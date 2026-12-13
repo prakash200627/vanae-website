@@ -1,8 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import AmenityCategoryPanel from "@/components/AmenityCategoryPanel";
 import CloudImage from "@/components/CloudImage";
 import { siteContent } from "@/data/siteContent";
+import { useSiteChromeOptional } from "@/components/siteChrome";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
 import { revealAmenityItems } from "@/lib/motion";
 
@@ -17,6 +19,12 @@ interface ClubhouseSectionProps {
 export default function ClubhouseSection({
   onOpenClubhouse,
 }: ClubhouseSectionProps) {
+  const chrome = useSiteChromeOptional();
+  const openClubhouse =
+    onOpenClubhouse ??
+    (chrome
+      ? () => chrome.openEnquiry("Enquire about the clubhouse")
+      : undefined);
   const sectionRef = useRef<HTMLElement>(null);
   useSectionReveal(sectionRef);
   const clubhouse = siteContent.clubhouse;
@@ -220,26 +228,14 @@ export default function ClubhouseSection({
                     ) : null}
                   </>
                 ) : (
-                  <div
-                    data-reveal="image"
-                    className="relative aspect-[4/5] overflow-hidden rounded-none bg-forest-deep/80 border border-white/10 flex flex-col items-center justify-center text-center px-6 sm:px-8"
-                    role="img"
-                    aria-label={`${active.name} — clubhouse photograph pending approval`}
-                  >
-                    <span className="font-sans text-[10px] uppercase tracking-[0.28em] text-gold mb-3">
-                      Clubhouse
-                    </span>
-                    <span className="font-serif text-xl sm:text-2xl text-ivory tracking-tight max-w-[14rem]">
-                      {active.name}
-                    </span>
-                    <span
-                      className="mt-5 block h-px w-10 bg-gold/55"
-                      aria-hidden="true"
-                    />
-                    <span className="mt-5 font-sans text-[10px] uppercase tracking-[0.2em] text-ivory/55">
-                      Photograph pending
-                    </span>
-                  </div>
+                  <AmenityCategoryPanel
+                    tone="dark"
+                    eyebrow="Clubhouse"
+                    title={active.name}
+                    detail={`${active.items.length} ${
+                      active.items.length === 1 ? "space" : "spaces"
+                    }`}
+                  />
                 )}
               </figure>
 
@@ -267,15 +263,15 @@ export default function ClubhouseSection({
                   ))}
                 </ul>
 
-                {onOpenClubhouse && (
+                {openClubhouse ? (
                   <button
                     type="button"
-                    onClick={onOpenClubhouse}
+                    onClick={openClubhouse}
                     className="mt-8 inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-full bg-gold hover:bg-ivory text-ink font-sans font-semibold text-xs tracking-[0.2em] uppercase transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
                   >
                     {clubhouse.bannerBtnText}
                   </button>
-                )}
+                ) : null}
               </div>
             </div>
           </div>

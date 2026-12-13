@@ -1,12 +1,18 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
+import Link from "next/link";
 import CloudImage from "@/components/CloudImage";
+import SeoDetailLink from "@/components/SeoDetailLink";
 import { siteContent } from "@/data/siteContent";
+import { useSiteChromeOptional } from "@/components/siteChrome";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
 
 interface LifestyleSectionProps {
   onOpenEnquire?: () => void;
+  asPageHeading?: boolean;
+  detailLink?: { href: string; label: string };
+  imageHref?: string;
 }
 
 /**
@@ -14,7 +20,16 @@ interface LifestyleSectionProps {
  * Detailed amenity directories remain in siteContent for chatbot / future use.
  * Keeps #amenities (nav), #lifestyle and #clubhouse aliases for deep links.
  */
-export default function LifestyleSection({ onOpenEnquire }: LifestyleSectionProps) {
+export default function LifestyleSection({
+  onOpenEnquire,
+  asPageHeading = false,
+  detailLink,
+  imageHref,
+}: LifestyleSectionProps) {
+  const chrome = useSiteChromeOptional();
+  const openEnquire =
+    onOpenEnquire ??
+    (chrome ? () => chrome.openEnquiry("Amenities enquiry") : undefined);
   const sectionRef = useRef<HTMLElement>(null);
   useSectionReveal(sectionRef);
 
@@ -24,6 +39,7 @@ export default function LifestyleSection({ onOpenEnquire }: LifestyleSectionProp
   /** Default: 01 Indoor lounge. */
   const [activeIndex, setActiveIndex] = useState(0);
   const selected = highlights[activeIndex] ?? highlights[1] ?? highlights[0];
+  const HeadingTag = asPageHeading ? "h1" : "h2";
 
   const selectIndex = (index: number) => {
     if (index < 0 || index >= highlights.length) return;
@@ -79,7 +95,7 @@ export default function LifestyleSection({ onOpenEnquire }: LifestyleSectionProp
           >
             {lifestyle.eyebrow}
           </p>
-          <h2
+          <HeadingTag
             data-reveal="heading"
             id="lifestyle-heading"
             className="font-serif text-fluid-2xl md:text-fluid-3xl text-charcoal font-normal tracking-tight mb-4 max-w-xl leading-[1.08]"
@@ -90,7 +106,7 @@ export default function LifestyleSection({ onOpenEnquire }: LifestyleSectionProp
                 {index < headingLines.length - 1 ? " " : null}
               </span>
             ))}
-          </h2>
+          </HeadingTag>
           <p
             data-reveal="copy"
             className="font-sans text-stone text-fluid-base leading-relaxed max-w-xl mb-3"
@@ -165,15 +181,33 @@ export default function LifestyleSection({ onOpenEnquire }: LifestyleSectionProp
           >
             {selected ? (
               <figure className="relative m-0 mx-auto lg:mx-0 overflow-hidden bg-sage/30 aspect-[3/4] h-[20rem] sm:h-[22rem] lg:h-[24rem] w-auto max-w-full">
-                <CloudImage
-                  key={selected.image}
-                  src={selected.image}
-                  alt={selected.imageAlt}
-                  fill
-                  sizes="(max-width: 1024px) 70vw, 18rem"
-                  className="object-cover object-center transition-opacity duration-500 ease-out motion-reduce:transition-none"
-                  loading="lazy"
-                />
+                {imageHref ? (
+                  <Link
+                    href={imageHref}
+                    className="group absolute inset-0 block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                    aria-label="Discover all VANAE amenities"
+                  >
+                    <CloudImage
+                      key={selected.image}
+                      src={selected.image}
+                      alt={selected.imageAlt}
+                      fill
+                      sizes="(max-width: 1024px) 70vw, 18rem"
+                      className="object-cover object-center transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03] motion-reduce:transition-none"
+                      loading="lazy"
+                    />
+                  </Link>
+                ) : (
+                  <CloudImage
+                    key={selected.image}
+                    src={selected.image}
+                    alt={selected.imageAlt}
+                    fill
+                    sizes="(max-width: 1024px) 70vw, 18rem"
+                    className="object-cover object-center transition-opacity duration-500 ease-out motion-reduce:transition-none"
+                    loading="lazy"
+                  />
+                )}
               </figure>
             ) : null}
           </div>
@@ -210,15 +244,22 @@ export default function LifestyleSection({ onOpenEnquire }: LifestyleSectionProp
                     ))}
                   </ul>
                 ) : null}
-                <div className="border-t border-ivory-border pt-5 sm:pt-6">
-                  {onOpenEnquire ? (
+                <div className="border-t border-ivory-border pt-5 sm:pt-6 space-y-4">
+                  {openEnquire ? (
                     <button
                       type="button"
-                      onClick={onOpenEnquire}
+                      onClick={openEnquire}
                       className="inline-flex items-center justify-center self-start min-h-[48px] px-7 py-3 rounded-full bg-forest hover:bg-forest-deep text-ivory font-sans font-semibold text-xs tracking-[0.2em] uppercase transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
                     >
                       {lifestyle.ctaText}
                     </button>
+                  ) : null}
+                  {detailLink ? (
+                    <div>
+                      <SeoDetailLink href={detailLink.href}>
+                        {detailLink.label}
+                      </SeoDetailLink>
+                    </div>
                   ) : null}
                 </div>
               </div>

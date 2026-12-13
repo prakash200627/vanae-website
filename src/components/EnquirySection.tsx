@@ -1,17 +1,30 @@
 "use client";
 
 import { useRef } from "react";
+import SeoDetailLink from "@/components/SeoDetailLink";
 import { siteContent } from "@/data/siteContent";
+import { useSiteChromeOptional } from "@/components/siteChrome";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
 
 interface EnquirySectionProps {
-  onOpenEnquiry: (trigger: HTMLButtonElement) => void;
+  onOpenEnquiry?: (trigger: HTMLButtonElement) => void;
+  detailLink?: { href: string; label: string };
 }
 
 /**
  * Rooted Living enquiry close — calm invitation only.
  */
-export default function EnquirySection({ onOpenEnquiry }: EnquirySectionProps) {
+export default function EnquirySection({
+  onOpenEnquiry,
+  detailLink,
+}: EnquirySectionProps) {
+  const chrome = useSiteChromeOptional();
+  const openEnquiry =
+    onOpenEnquiry ??
+    (chrome
+      ? (trigger: HTMLButtonElement) =>
+          chrome.openEnquiry("Your enquiry", { trigger })
+      : undefined);
   const sectionRef = useRef<HTMLElement>(null);
   useSectionReveal(sectionRef);
   const { enquiry } = siteContent;
@@ -60,15 +73,26 @@ export default function EnquirySection({ onOpenEnquiry }: EnquirySectionProps) {
             {enquiry.supportingCopy}
           </p>
 
-          <button
-            data-reveal="item"
-            type="button"
-            onClick={(event) => onOpenEnquiry(event.currentTarget)}
-            aria-haspopup="dialog"
-            className="inline-flex items-center justify-center min-h-[48px] px-8 py-3.5 rounded-full bg-gold hover:bg-ivory text-luxury-black font-sans font-semibold text-xs tracking-[0.22em] uppercase transition-colors duration-300 motion-reduce:transition-none active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
-          >
-            {enquiry.ctaText}
-          </button>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+            {openEnquiry ? (
+              <button
+                data-reveal="item"
+                type="button"
+                onClick={(event) => openEnquiry(event.currentTarget)}
+                aria-haspopup="dialog"
+                className="inline-flex items-center justify-center min-h-[48px] px-8 py-3.5 rounded-full bg-gold hover:bg-ivory text-luxury-black font-sans font-semibold text-xs tracking-[0.22em] uppercase transition-colors duration-300 motion-reduce:transition-none active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
+              >
+                {enquiry.ctaText}
+              </button>
+            ) : null}
+            {detailLink ? (
+              <div data-reveal="item">
+                <SeoDetailLink href={detailLink.href} tone="gold">
+                  {detailLink.label}
+                </SeoDetailLink>
+              </div>
+            ) : null}
+          </div>
         </div>
       </div>
     </section>

@@ -1,8 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import AmenityCategoryPanel from "@/components/AmenityCategoryPanel";
 import CloudImage from "@/components/CloudImage";
 import { siteContent } from "@/data/siteContent";
+import { useSiteChromeOptional } from "@/components/siteChrome";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
 import { revealAmenityItems } from "@/lib/motion";
 
@@ -12,9 +14,12 @@ interface AmenitiesSectionProps {
 
 /**
  * Outdoor amenities — brochure category index + item list.
- * Category imagery is illustrative unless a facility match is clear.
  */
 export default function AmenitiesSection({ onOpenAmenities }: AmenitiesSectionProps) {
+  const chrome = useSiteChromeOptional();
+  const openAmenities =
+    onOpenAmenities ??
+    (chrome ? () => chrome.openEnquiry("Amenities enquiry") : undefined);
   const sectionRef = useRef<HTMLElement>(null);
   useSectionReveal(sectionRef);
   const amenities = siteContent.outdoorAmenities;
@@ -220,26 +225,14 @@ export default function AmenitiesSection({ onOpenAmenities }: AmenitiesSectionPr
                     ) : null}
                   </>
                 ) : (
-                  <div
-                    data-reveal="image"
-                    className="relative aspect-[4/5] overflow-hidden rounded-none bg-sage border border-ivory-border flex flex-col items-center justify-center text-center px-6 sm:px-8"
-                    role="img"
-                    aria-label={`${active.name} — outdoor amenity photograph pending approval`}
-                  >
-                    <span className="font-sans text-[10px] uppercase tracking-[0.28em] text-forest mb-3">
-                      Outdoor amenity
-                    </span>
-                    <span className="font-serif text-xl sm:text-2xl text-ink tracking-tight max-w-[14rem]">
-                      {active.name}
-                    </span>
-                    <span
-                      className="mt-5 block h-px w-10 bg-gold/55"
-                      aria-hidden="true"
-                    />
-                    <span className="mt-5 font-sans text-[10px] uppercase tracking-[0.2em] text-stone">
-                      Photograph pending
-                    </span>
-                  </div>
+                  <AmenityCategoryPanel
+                    tone="light"
+                    eyebrow="Outdoor amenity"
+                    title={active.name}
+                    detail={`${active.items.length} ${
+                      active.items.length === 1 ? "space" : "spaces"
+                    }`}
+                  />
                 )}
               </figure>
 
@@ -267,15 +260,15 @@ export default function AmenitiesSection({ onOpenAmenities }: AmenitiesSectionPr
                   ))}
                 </ul>
 
-                {onOpenAmenities && (
+                {openAmenities ? (
                   <button
                     type="button"
-                    onClick={onOpenAmenities}
+                    onClick={openAmenities}
                     className="mt-8 inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-full bg-forest hover:bg-forest-deep text-ivory font-sans font-semibold text-xs tracking-[0.2em] uppercase transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
                   >
                     {amenities.bannerBtnText}
                   </button>
-                )}
+                ) : null}
               </div>
             </div>
           </div>
