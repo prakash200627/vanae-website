@@ -48,11 +48,11 @@ export default function EnquiryPage() {
               </p>
 
               <div className="pt-2 space-y-5 border-t border-white/12 max-w-sm">
-                <p className="m-0">
-                  <span className="block font-serif text-2xl sm:text-[1.75rem] tracking-tight text-ivory-soft leading-none">
+                <p className="m-0 flex flex-nowrap items-baseline gap-x-2 sm:gap-x-2.5 whitespace-nowrap">
+                  <span className="font-serif text-[1.375rem] sm:text-2xl md:text-[1.75rem] tracking-tight text-ivory-soft leading-none">
                     VANAE
                   </span>
-                  <span className="mt-2.5 block font-sans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.28em] text-gold/85">
+                  <span className="font-sans text-[8px] sm:text-[10px] md:text-[11px] font-medium uppercase tracking-[0.16em] sm:tracking-[0.22em] md:tracking-[0.28em] text-gold/85 leading-none">
                     By Elegans Nestmakers
                   </span>
                 </p>

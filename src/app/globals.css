@@ -384,23 +384,59 @@
   }
 }
 
-/* Custom Cursor */
+/*
+ * Two-stage decorative cursor — fine pointer + hover only.
+ * Native browser cursor stays visible (no cursor: none).
+ * Dot and ring are siblings with independent JS transforms (not CSS-nested).
+ * html.vanae-custom-cursor only scopes these decorative styles.
+ */
 @media (hover: hover) and (pointer: fine) {
-  .cursor-follower {
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    z-index: 999999;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    transition: width 0.3s var(--ease-reveal), height 0.3s var(--ease-reveal),
-      background-color 0.3s ease, border-color 0.3s ease;
+  .vanae-cursor-ring,
+  .vanae-cursor-dot {
+    will-change: transform;
+  }
+
+  .vanae-cursor-ring {
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(195, 150, 99, 0.72);
+    /* Dual edge: readable on forest ink and warm ivory */
+    box-shadow:
+      0 0 0 1px rgba(10, 26, 21, 0.18),
+      inset 0 0 0 1px rgba(244, 239, 230, 0.2);
+    background-color: transparent;
+    transition: width 0.28s var(--ease-reveal), height 0.28s var(--ease-reveal),
+      border-color 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
+  }
+
+  .vanae-cursor.is-hover .vanae-cursor-ring {
+    width: 44px;
+    height: 44px;
+    border-color: rgba(195, 150, 99, 0.9);
+    background-color: rgba(195, 150, 99, 0.08);
+    box-shadow:
+      0 0 0 1px rgba(10, 26, 21, 0.16),
+      inset 0 0 0 1px rgba(244, 239, 230, 0.22);
+  }
+
+  /* Positioned by JS — not CSS-centred inside the ring during motion */
+  .vanae-cursor-dot {
+    width: 6px;
+    height: 6px;
+    /* Soft ink halo keeps the gold dot readable on ivory */
+    box-shadow: 0 0 0 1px rgba(10, 26, 21, 0.22);
+    transition: width 0.28s var(--ease-reveal), height 0.28s var(--ease-reveal);
+  }
+
+  .vanae-cursor.is-hover .vanae-cursor-dot {
+    width: 7px;
+    height: 7px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cursor-follower {
-    transition: none;
+  .vanae-cursor-dot,
+  .vanae-cursor-ring {
+    transition: none !important;
   }
 }

@@ -1,16 +1,60 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
- * Desktop-only decorative cursor. Skipped on touch devices and when
- * prefers-reduced-motion is set so pointer tracking does not run.
+ * Desktop-only two-stage decorative cursor.
+ * Native pointer = immediate target (never animated).
+ * Gold dot = fast follower. Gold ring = slower follower of the dot.
+ *
+ * Skipped on touch devices and when prefers-reduced-motion is set.
  */
+
+/** Dot lag vs native pointer (px). */
+const MAX_DOT_TRAIL_PX = 8;
+/** Ring lag vs the dot (px); preserves the existing outer-ring trail feel. */
+const MAX_RING_TRAIL_PX = 30;
+/** Snap when motion and remaining offsets are tiny. */
+const SETTLE_SPEED = 0.15;
+const SETTLE_DIST = 1;
+
+const INTERACTIVE_SELECTOR = [
+  "a[href]",
+  "button:not(:disabled):not([aria-disabled='true'])",
+  "[role='button']:not([aria-disabled='true'])",
+  "summary",
+  "label[for]",
+  ".cursor-hoverable",
+].join(",");
+
+const NATIVE_TEXT_SELECTOR = [
+  "input:not([type='button']):not([type='submit']):not([type='reset']):not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']):not([type='image'])",
+  "textarea",
+  "select",
+  "[contenteditable='true']",
+].join(",");
+
+function clampToward(
+  fromX: number,
+  fromY: number,
+  toX: number,
+  toY: number,
+  maxDist: number
+) {
+  const dx = toX - fromX;
+  const dy = toY - fromY;
+  const dist = Math.hypot(dx, dy);
+  if (dist <= maxDist || dist === 0) {
+    return { x: fromX, y: fromY };
+  }
+  const scale = maxDist / dist;
+  return { x: toX - dx * scale, y: toY - dy * scale };
+}
+
 export default function CustomCursor() {
-  const dotRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
+  const dotRef = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
@@ -33,97 +77,208 @@ export default function CustomCursor() {
   useEffect(() => {
     if (!enabled) return;
 
-    let mouseX = 0;
-    let mouseY = 0;
+    const html = document.documentElement;
+    // Class scopes decorative styles only — does NOT hide the native cursor.
+    html.classList.add("vanae-custom-cursor");
+
+    // Three independent coordinate states.
+    let pointerTargetX = 0;
+    let pointerTargetY = 0;
+    let dotX = 0;
+    let dotY = 0;
     let ringX = 0;
     let ringY = 0;
+    let lastPointerX = 0;
+    let lastPointerY = 0;
+    let smoothSpeed = 0;
+    let primed = false;
     let rafId = 0;
-    const hoverCleanups: Array<() => void> = [];
+    let visible = false;
+    let hovered = false;
+    let nativeText = false;
 
-    const handleMouseMove = (e: MouseEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      setIsVisible(true);
-
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-      }
+    const applyOpacity = () => {
+      // Hide decorative elements over text fields so the I-beam stays clear.
+      const opacity = visible && !nativeText ? "1" : "0";
+      if (rootRef.current) rootRef.current.style.opacity = opacity;
     };
 
-    const handleMouseLeave = () => setIsVisible(false);
-    const handleMouseEnter = () => setIsVisible(true);
+    const setVisible = (next: boolean) => {
+      if (visible === next) return;
+      visible = next;
+      applyOpacity();
+    };
 
-    const bindHoverables = () => {
-      hoverCleanups.splice(0).forEach((fn) => fn());
-      const hoverables = document.querySelectorAll(
-        "a, button, input, textarea, select, [role='button'], .cursor-hoverable"
-      );
-      hoverables.forEach((el) => {
-        const onEnter = () => setIsHovered(true);
-        const onLeave = () => setIsHovered(false);
-        el.addEventListener("mouseenter", onEnter);
-        el.addEventListener("mouseleave", onLeave);
-        hoverCleanups.push(() => {
-          el.removeEventListener("mouseenter", onEnter);
-          el.removeEventListener("mouseleave", onLeave);
-        });
-      });
+    const setHovered = (next: boolean) => {
+      if (hovered === next) return;
+      hovered = next;
+      rootRef.current?.classList.toggle("is-hover", next);
+    };
+
+    const setNativeText = (next: boolean) => {
+      if (nativeText === next) return;
+      nativeText = next;
+      applyOpacity();
+    };
+
+    const resolveTarget = (target: EventTarget | null) => {
+      if (!(target instanceof Element)) {
+        return { interactive: false, text: false };
+      }
+      if (target.closest(NATIVE_TEXT_SELECTOR)) {
+        return { interactive: false, text: true };
+      }
+      const interactive = target.closest(INTERACTIVE_SELECTOR);
+      if (!interactive) {
+        return { interactive: false, text: false };
+      }
+      if (
+        interactive.matches(":disabled") ||
+        interactive.getAttribute("aria-disabled") === "true" ||
+        interactive.classList.contains("cursor-not-allowed") ||
+        interactive.getAttribute("aria-hidden") === "true"
+      ) {
+        return { interactive: false, text: false };
+      }
+      return { interactive: true, text: false };
+    };
+
+    const handlePointerMove = (e: PointerEvent) => {
+      // Native pointer target only — never written to decorative transforms here.
+      pointerTargetX = e.clientX;
+      pointerTargetY = e.clientY;
+      if (!primed) {
+        primed = true;
+        dotX = pointerTargetX;
+        dotY = pointerTargetY;
+        ringX = pointerTargetX;
+        ringY = pointerTargetY;
+        lastPointerX = pointerTargetX;
+        lastPointerY = pointerTargetY;
+        smoothSpeed = 0;
+      }
+      setVisible(true);
+    };
+
+    const handlePointerOver = (e: PointerEvent) => {
+      const { interactive, text } = resolveTarget(e.target);
+      setNativeText(text);
+      setHovered(interactive);
+    };
+
+    const handlePointerOut = (e: PointerEvent) => {
+      if (!e.relatedTarget) {
+        setHovered(false);
+        setNativeText(false);
+        setVisible(false);
+        return;
+      }
+      if (!(e.relatedTarget instanceof Element)) {
+        setHovered(false);
+        setNativeText(false);
+        return;
+      }
+      const { interactive, text } = resolveTarget(e.relatedTarget);
+      setNativeText(text);
+      setHovered(interactive);
+    };
+
+    const place = (el: HTMLDivElement | null, x: number, y: number) => {
+      if (!el) return;
+      el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
     };
 
     const loop = () => {
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
+      if (primed) {
+        const frameDx = pointerTargetX - lastPointerX;
+        const frameDy = pointerTargetY - lastPointerY;
+        const frameSpeed = Math.hypot(frameDx, frameDy);
+        smoothSpeed = smoothSpeed * 0.8 + frameSpeed * 0.2;
+        lastPointerX = pointerTargetX;
+        lastPointerY = pointerTargetY;
 
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+        const dotToPointer = Math.hypot(
+          pointerTargetX - dotX,
+          pointerTargetY - dotY
+        );
+        const ringToDot = Math.hypot(dotX - ringX, dotY - ringY);
+
+        if (
+          smoothSpeed < SETTLE_SPEED &&
+          dotToPointer < SETTLE_DIST &&
+          ringToDot < SETTLE_DIST
+        ) {
+          // Stopped — all three positions share the exact target.
+          dotX = pointerTargetX;
+          dotY = pointerTargetY;
+          ringX = pointerTargetX;
+          ringY = pointerTargetY;
+        } else {
+          const speedT = Math.min(smoothSpeed / 22, 1);
+
+          // Stage 1: fast follower — small visible lag (≈4–8px).
+          // equilibrium lag ≈ frameSpeed / lerp
+          const dotLerp = 0.55 - speedT * 0.12; // ~0.55 slow … ~0.43 fast
+          dotX += (pointerTargetX - dotX) * dotLerp;
+          dotY += (pointerTargetY - dotY) * dotLerp;
+          ({ x: dotX, y: dotY } = clampToward(
+            dotX,
+            dotY,
+            pointerTargetX,
+            pointerTargetY,
+            MAX_DOT_TRAIL_PX
+          ));
+
+          // Stage 2: slower follower of the dot — preserves outer-ring trail feel.
+          const ringLerp = 0.22 - speedT * 0.1; // ~0.22 slow … ~0.12 fast
+          ringX += (dotX - ringX) * ringLerp;
+          ringY += (dotY - ringY) * ringLerp;
+          ({ x: ringX, y: ringY } = clampToward(
+            ringX,
+            ringY,
+            dotX,
+            dotY,
+            MAX_RING_TRAIL_PX
+          ));
+        }
       }
+
+      place(dotRef.current, dotX, dotY);
+      place(ringRef.current, ringX, ringY);
       rafId = requestAnimationFrame(loop);
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    document.addEventListener("mouseleave", handleMouseLeave);
-    document.addEventListener("mouseenter", handleMouseEnter);
-
-    bindHoverables();
-    const observer = new MutationObserver(bindHoverables);
-    observer.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    document.addEventListener("pointerover", handlePointerOver, true);
+    document.addEventListener("pointerout", handlePointerOut, true);
 
     loop();
 
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      document.removeEventListener("mouseleave", handleMouseLeave);
-      document.removeEventListener("mouseenter", handleMouseEnter);
-      observer.disconnect();
-      hoverCleanups.splice(0).forEach((fn) => fn());
+      html.classList.remove("vanae-custom-cursor");
+      window.removeEventListener("pointermove", handlePointerMove);
+      document.removeEventListener("pointerover", handlePointerOver, true);
+      document.removeEventListener("pointerout", handlePointerOut, true);
       cancelAnimationFrame(rafId);
-      setIsVisible(false);
-      setIsHovered(false);
     };
   }, [enabled]);
 
   if (!enabled) return null;
 
   return (
-    <>
-      <div
-        ref={dotRef}
-        aria-hidden="true"
-        className={`fixed top-0 left-0 pointer-events-none z-[999999] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold transition-opacity duration-300 motion-reduce:transition-none ${
-          isVisible ? "opacity-100" : "opacity-0"
-        } ${isHovered ? "w-2 h-2" : "w-1.5 h-1.5"}`}
-      />
+    <div
+      ref={rootRef}
+      aria-hidden="true"
+      className="vanae-cursor fixed inset-0 pointer-events-none z-[999999] opacity-0"
+    >
       <div
         ref={ringRef}
-        aria-hidden="true"
-        className={`fixed top-0 left-0 pointer-events-none z-[999998] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/60 transition-all duration-300 ease-out motion-reduce:transition-none ${
-          isVisible ? "opacity-100" : "opacity-0"
-        } ${
-          isHovered
-            ? "w-14 h-14 bg-gold/15 border-gold scale-110"
-            : "w-8 h-8 scale-100"
-        }`}
+        className="vanae-cursor-ring absolute top-0 left-0 rounded-full"
       />
-    </>
+      <div
+        ref={dotRef}
+        className="vanae-cursor-dot absolute top-0 left-0 rounded-full bg-gold"
+      />
+    </div>
   );
 }
