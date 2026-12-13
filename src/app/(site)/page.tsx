@@ -1,10 +1,14 @@
 import { ApartmentComplexJsonLd } from "@/components/MarketingJsonLd";
 import HomeClient from "./HomeClient";
-import { homeDescription, homeTitle, pageMetadata } from "@/lib/pageMetadata";
+import {
+  homeMetaDescription,
+  homeTitle,
+  pageMetadata,
+} from "@/lib/pageMetadata";
 
 export const metadata = pageMetadata({
   title: homeTitle,
-  description: homeDescription,
+  description: homeMetaDescription,
   path: "/",
   absoluteTitle: true,
 });

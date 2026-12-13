@@ -4,12 +4,14 @@ import { BreadcrumbJsonLd } from "@/components/MarketingJsonLd";
 import { siteContent } from "@/data/siteContent";
 import { pageMetadata } from "@/lib/pageMetadata";
 
-/** Document title / OG stay on the established enquiry meta title. Visible H1 uses enquiry.heading. */
-const metaTitle = "Enquire About VANAE Residences";
+/** Document title / OG. Visible H1 uses enquiry.heading. */
+const metaTitle = "Enquire About VANAE | 3 & 4 BHK Residences in Kollur";
+const metaDescription =
+  "Share a few details when you are ready. Our team responds personally — there is no public phone or email published on this site.";
 
 export const metadata = pageMetadata({
   title: metaTitle,
-  description: siteContent.enquiry.supportingCopy,
+  description: metaDescription,
   path: "/enquiry",
   absoluteTitle: true,
 });

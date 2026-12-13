@@ -31,9 +31,10 @@ const bodyFont = Hanken_Grotesk({
  * Canonical host is https://the-vanae.com.
  * Marketing JSON-LD lives in the (site) layout so admin stays clear.
  */
-const pageTitle = "VANAE by Elegans Nestmakers | 3 & 4 BHK, Kollur";
+const pageTitle =
+  "VANAE by Elegans Nestmakers | 3 & 4 BHK Residences in Kollur, Hyderabad";
 const pageDescription =
-  "VANAE by Elegans Nestmakers offers luxury 3 and 4 BHK residences in Kollur, Hyderabad, at Kollur Exit 2 on Nehru Outer Ring Road.";
+  "Premium 3 & 4 BHK residences at Kollur Exit 2, Nehru Outer Ring Road, Hyderabad. Six towers, 36 floors, approximately 1,00,000 sft clubhouse.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),

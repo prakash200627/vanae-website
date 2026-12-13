@@ -1,11 +1,12 @@
 import LocationSection from "@/components/LocationSection";
 import SeoPageNav from "@/components/SeoPageNav";
 import { BreadcrumbJsonLd } from "@/components/MarketingJsonLd";
-import { siteContent } from "@/data/siteContent";
 import { pageMetadata } from "@/lib/pageMetadata";
 
-const title = "VANAE Location — Kollur, Hyderabad";
-const description = siteContent.location.copy;
+const title =
+  "VANAE Location | Kollur Exit 2, Nehru Outer Ring Road, Hyderabad";
+const description =
+  "VANAE by Elegans Nestmakers is located at Kollur Exit 2 on Nehru Outer Ring Road, Hyderabad.";
 
 export const metadata = pageMetadata({
   title,

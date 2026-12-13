@@ -3,11 +3,12 @@ import ClubhouseSection from "@/components/ClubhouseSection";
 import LifestyleSection from "@/components/LifestyleSection";
 import SeoPageNav from "@/components/SeoPageNav";
 import { BreadcrumbJsonLd } from "@/components/MarketingJsonLd";
-import { siteContent } from "@/data/siteContent";
 import { pageMetadata } from "@/lib/pageMetadata";
 
-const title = "Spaces and Amenities at VANAE, Kollur";
-const description = siteContent.lifestyle.intro;
+const title =
+  "VANAE Amenities | Clubhouse & Lifestyle Spaces in Kollur, Hyderabad";
+const description =
+  "Lifestyle, outdoor and clubhouse spaces at VANAE, including the approximately 1,00,000 sft clubhouse and convenience areas.";
 
 export const metadata = pageMetadata({
   title,

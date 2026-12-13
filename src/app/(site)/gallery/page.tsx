@@ -3,9 +3,9 @@ import SeoPageNav from "@/components/SeoPageNav";
 import { BreadcrumbJsonLd } from "@/components/MarketingJsonLd";
 import { pageMetadata } from "@/lib/pageMetadata";
 
-const title = "VANAE Gallery — Residences in Kollur, Hyderabad";
+const title = "VANAE Gallery | Architecture, Clubhouse & Lifestyle Images";
 const description =
-  "Architectural and lifestyle images of VANAE, the 3 and 4 BHK residences in Kollur, Hyderabad.";
+  "Architectural, clubhouse, outdoor and lifestyle images of VANAE residences in Kollur, Hyderabad.";
 
 export const metadata = pageMetadata({
   title,
